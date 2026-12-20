@@ -40,8 +40,50 @@
   Otherwise, display **"Date is invalid."**
 ### Step 14: 
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    // Check year validity
+    if (yy >= 1900 && yy <= 9999) {
+        // Check month validity
+        if (mm >= 1 && mm <= 12) {
+            // Months with 31 days
+            if ((mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12) && (dd >= 1 && dd <= 31)) {
+                printf("Date is valid.\n");
+            }
+            // Months with 30 days
+            else if ((mm == 4 || mm == 6 || mm == 9 || mm == 11) && (dd >= 1 && dd <= 30)) {
+                printf("Date is valid.\n");
+            }
+            // February (with leap year check)
+            else if (mm == 2) {
+                if ((dd >= 1 && dd <= 28) || (dd == 29 && ((yy % 4 == 0 && yy % 100 != 0) || (yy % 400 == 0)))) {
+                    printf("Date is valid.\n");
+                } else {
+                    printf("Date is invalid.\n");
+                }
+            } else {
+                printf("Date is invalid.\n");
+            }
+        } else {
+            printf("Month is not valid.\n");
+        }
+    } else {
+        printf("Year is not valid.\n");
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
+# Output:<img width="425" height="217" alt="Screenshot 2026-12-20 125439" src="https://github.com/user-attachments/assets/4ebc3c0e-ad93-4641-a017-f817d2eb69a9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,8 +130,42 @@ Thus, the program was implemented and executed successfully, and the required ou
   Display the returned maximum and minimum values.
 ### Step 13: 
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+// Function to find the maximum of two numbers
+int max(int num1, int num2) {
+    if (num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+// Function to find the minimum of two numbers
+int min(int num1, int num2) {
+    if (num1 < num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
+# Output:<img width="489" height="253" alt="Screenshot 2026-12-20 125722" src="https://github.com/user-attachments/assets/0be6f23a-529c-4094-bf24-b63207f4ee75" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -136,8 +212,47 @@ Thus, the program was implemented and executed successfully, and the required ou
  Print the returned Celsius value in `main()`.
 ### Step 11: 
  Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+// Function prototypes
+float celtof();
+float ftocel();
+
+int main() {
+    float fahrenheit, celsius;
+
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit = %.2f\n", fahrenheit);
+
+    celsius = ftocel();
+    printf("Temperature in Celsius = %.2f\n", celsius);
+
+    return 0;
+}
+
+// Function to convert Celsius to Fahrenheit
+float celtof() {
+    float C, F;
+
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+
+    F = (C * 9 / 5) + 32;
+    return F;
+}
+
+// Function to convert Fahrenheit to Celsius
+float ftocel() {
+    float f, celsius;
+
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+
+    celsius = (f - 32) * 5 / 9;
+    return celsius;
+}
+# Output:<img width="504" height="203" alt="Screenshot 2026-12-20 130017" src="https://github.com/user-attachments/assets/8b73b2c7-bc5e-48b2-9cdc-3f5a06e4addf" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -184,8 +299,61 @@ Thus, the program was implemented and executed successfully, and the required ou
 - Call `spiralPrint(R, C, a)` to print the elements in spiral order.
 ### Step 7: 
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n) {
+        // Print the top row from left to right
+        for (i = l; i < n; i++) {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        // Print the last column from top to bottom
+        for (i = k; i < m; i++) {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        // Print the bottom row from right to left
+        if (k < m) {
+            for (i = n - 1; i >= l; i--) {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        // Print the first column from bottom to top
+        if (l < n) {
+            for (i = m - 1; i >= k; i--) {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int a[R][C] = {
+        { 1,  2,  3,  4},
+        { 5,  6,  7,  8},
+        { 9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Spiral Order: ");
+    spiralPrint(R, C, a);
+
+    return 0;
+}
+# Output:<img width="602" height="423" alt="Screenshot 2026-12-20 130407" src="https://github.com/user-attachments/assets/89dda772-466f-4b53-9294-2c86441d25b2" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -219,8 +387,49 @@ To build a C program to convert a string as described above, using a user-define
  - Print the modified string.
 ### Step 6: 
  Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = strlen(str);
+
+    // Convert the first character to uppercase
+    if (len > 0) {
+        str[0] = toupper(str[0]);
+    }
+
+    // Loop through the string from index 1 to len-2
+    for (int i = 1; i < len - 1; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = toupper(str[i - 1]);
+            str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+
+    // Convert the last character to uppercase
+    if (len > 0) {
+        str[len - 1] = toupper(str[len - 1]);
+    }
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character from fgets
+    str[strcspn(str, "\n")] = '\0';
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
+# Output:<img width="589" height="175" alt="Screenshot 2026-12-20 130656" src="https://github.com/user-attachments/assets/df31e937-e4bb-4f0b-ad44-9180655e5d13" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
